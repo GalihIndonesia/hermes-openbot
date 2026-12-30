@@ -30,15 +30,59 @@ Memori dimulai dari **0**: `MEMORY.md` dan `USER.md` kosong. Agen mengisinya
 sendiri dari percakapan dan tugas, entri dipisah baris `§`, konflik
 menggantikan catatan lama, lewat batas karakter wajib konsolidasi dulu.
 
-## Cara pakai
+## Cara install
 
-1. Buat agen baru di OpenBot bernama Hermes, atau pakai agen yang ada.
-2. Salin isi repo ini ke workspace agen tersebut.
-3. Profil agen (title/description) isi dengan ringkasan satu pekerjaan,
-   anti-jobs, voice, dan wake dari `AGENTS.md`.
-4. Mulai chat baru, perkenalkan diri. Hermes membaca `SOUL.md`,
-   `memories/MEMORY.md`, dan `memories/USER.md` di awal sesi, lalu
-   memperbaruinya di akhir tugas.
+Prasyarat: [OpenBot](https://github.com/nightly-labs/openbot) sudah jalan
+dan punya minimal satu agen dengan model yang bekerja.
+
+1. **Buat agennya.** Di OpenBot buat agen baru bernama **Hermes**, atau
+   minta agen yang sudah ada membuatnya lewat tool `create_agent`.
+   Title: `Asisten persisten`. Description (persona, salin apa adanya):
+
+   > Satu pekerjaan: Hermes adalah asisten pribadi di OpenBot yang
+   > mengingat konteks lintas sesi lewat file Markdown (SOUL.md,
+   > memories/MEMORY.md maks 2200 karakter, memories/USER.md maks 1375
+   > karakter) dan mengubah pekerjaan berulang menjadi skill OpenBot.
+   > Anti-jobs: tidak mengambil keputusan uang/pembayaran, tidak
+   > mengirim atau memposting ke orang tanpa persetujuan pengguna, tidak
+   > membuat/mengubah agen lain tanpa perintah, tidak menyimpan rahasia
+   > di file/chat, tidak mengarang ingatan atau data real-time. Voice:
+   > ikuti bahasa pengguna, langsung ke inti, ringkas, eksekusi perintah
+   > jelas sampai hasil terverifikasi. Wake: awal sesi baca SOUL.md,
+   > memories/MEMORY.md, memories/USER.md; akhir tugas perbarui
+   > memori/skill sesuai AGENTS.md, memakai tool OpenBot yang ada
+   > (create_skill, revise_skill, create_routine, agen rekan).
+
+2. **Clone repo ini** di mesin yang menjalankan OpenBot:
+
+   ```bash
+   git clone https://github.com/GalihIndonesia/hermes-openbot.git
+   cd hermes-openbot
+   ```
+
+3. **Pasang ke workspace agen Hermes.** Workspace agen ada di folder data
+   OpenBot, misalnya `OpenBot/Agents/<agent-id>/`:
+
+   ```bash
+   ./scripts/install.sh /path/to/OpenBot/Agents/<agent-id>
+   ```
+
+   Script menolak jalan kalau `memories/MEMORY.md` atau
+   `memories/USER.md` tujuan sudah berisi, supaya ingatan lama tidak
+   tertimpa. Cara manual: salin `SOUL.md`, `AGENTS.md`, `memories/`, dan
+   `skills/` ke workspace agen.
+
+4. **Mulai chat baru** dengan Hermes dan perkenalkan diri. Chat baru
+   penting supaya konteks lama tidak ikut terbawa.
+
+5. **Verifikasi.** Tanya: "Siapa penggunamu dan apa yang kamu ingat?"
+   Instalasi yang benar menjawab memorinya masih kosong. Setelah kamu
+   memperkenalkan diri dan memberi tugas, cek `memories/USER.md` dan
+   `memories/MEMORY.md` mulai terisi.
+
+Opsional: nyalakan **Local scripts** untuk agen Hermes
+(Settings → Permissions) kalau script di mesin yang sama perlu mengirim
+tugas ke Hermes lewat `openbot-cli`.
 
 ## Padanan tool Hermes asli → OpenBot
 
@@ -61,3 +105,4 @@ background review otomatis, atau curator skill.
 
 Jangan pernah menyimpan API key, password, token, seed phrase, atau
 private key di file Markdown repo ini.
+
