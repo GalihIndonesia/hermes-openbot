@@ -35,6 +35,17 @@ requires consolidation first.
 
 ## Install
 
+**Easiest way — let an OpenBot agent do it.** Tell any working OpenBot
+agent:
+
+> Create a Hermes agent for me from
+> https://github.com/GalihIndonesia/hermes-openbot — read `AGENTREADME.md`
+> in that repo and follow it exactly.
+
+The agent creates Hermes, installs the template, verifies the empty
+memory, and hands it over ready to use. Manual steps below if you prefer
+doing it yourself.
+
 Prerequisite: [OpenBot](https://github.com/nightly-labs/openbot) running,
 with at least one agent on a working model.
 
