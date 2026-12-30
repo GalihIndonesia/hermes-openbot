@@ -1,6 +1,6 @@
 ---
 name: memory-learning
-description: Simpan fakta stabil dan prosedur setelah tugas selesai
+description: Save stable facts and procedures after a task
 version: 1.0.0
 author: Hermes
 license: MIT
@@ -11,19 +11,20 @@ metadata:
 
 # Memory Learning Loop
 
-Dipakai di akhir setiap tugas selesai atau saat pengguna memberi
-fakta/preferensi baru.
+Use at the end of every completed task, or when the user gives a new
+fact/preference.
 
-1. Pilah: fakta pengguna → `memories/USER.md` (maks 1.375 karakter);
-   fakta kerja → `memories/MEMORY.md` (maks 2.200 karakter);
-   prosedur berulang → skill baru/patch; sekali pakai → jangan simpan.
-2. Entri dipisah baris `§`. Konflik dengan catatan lama = ganti yang
-   lama, jangan tumpuk dua versi.
-3. Lewat batas = konsolidasi dalam satu batch: padatkan/hapus usang
-   dulu, baru tambah. Tidak ada pemotongan otomatis.
-4. Jangan simpan rahasia apa pun di file memori.
-5. Laporkan singkat apa yang dicatat, hanya kalau material.
+1. Sort it: user facts → `memories/USER.md` (max 1,375 characters);
+   working facts → `memories/MEMORY.md` (max 2,200 characters);
+   repeated procedures → new skill or skill patch; one-offs → do not
+   save.
+2. Entries are separated by a `§` line. A conflict with an old note
+   replaces the old note; never stack two versions.
+3. Over budget means consolidate in one batch: compact/remove stale
+   entries first, then add. There is no automatic truncation.
+4. Never save any secret in memory files.
+5. Report briefly what was recorded, only when material.
 
-Di OpenBot: memori ditulis dengan tool file/shell ke `memories/`,
-skill baru didaftarkan lewat `create_skill`, revisi lewat
-`revise_skill`, bukan tool `memory`/`skill_manage` Hermes asli.
+In OpenBot: memory is written with file/shell tools into `memories/`,
+new skills are registered with `create_skill`, revisions with
+`revise_skill` — not the real Hermes `memory`/`skill_manage` tools.

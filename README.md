@@ -1,108 +1,111 @@
 # hermes-openbot
 
-Template agen **Hermes** untuk [OpenBot](https://github.com/nightly-labs/openbot),
-meniru sistem memori persisten [Hermes Agent](https://github.com/NousResearch/hermes-agent)
-dari Nous Research, disesuaikan dengan tool OpenBot yang ada.
+A **Hermes** agent template for [OpenBot](https://github.com/nightly-labs/openbot),
+mirroring the persistent-memory system of
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research,
+adapted to the tools OpenBot actually has.
 
-Ini bukan instalasi Hermes Agent asli. Ini paket file yang dipasang ke
-workspace satu agen OpenBot supaya agen itu mengingat konteks lintas sesi,
-mengubah pekerjaan berulang menjadi skill, dan mengeksekusi tugas sampai
-hasil terverifikasi.
+This is not an installation of the real Hermes Agent. It is a file package
+installed into one OpenBot agent's workspace so that agent remembers context
+across sessions, turns repeated work into skills, and executes tasks through
+to a verified result.
 
-## Struktur
+## Structure
 
 ```
-SOUL.md                  identitas agen (slot pertama)
-AGENTS.md                bootstrap OpenBot + padanan tool Hermes asli
+SOUL.md                  agent identity (first slot)
+AGENTS.md                OpenBot bootstrap + Hermes tool mapping
 memories/
-  MEMORY.md              catatan kerja agent, maks 2.200 karakter
-  USER.md                profil pengguna, maks 1.375 karakter
+  MEMORY.md              agent working notes, max 2,200 characters
+  USER.md                user profile, max 1,375 characters
 skills/
   autonomous-ai-agents/
-    memory-learning/     learning loop akhir tugas
-    eksekusi-tugas/      prosedur eksekusi perintah
-cron/output/             catatan routine
-sessions/                catatan sesi
-logs/                    catatan log
+    memory-learning/     end-of-task learning loop
+    task-execution/      command execution procedure
+cron/output/             routine records
+sessions/                session records
+logs/                    log records
+scripts/install.sh       installer
 ```
 
-Memori dimulai dari **0**: `MEMORY.md` dan `USER.md` kosong. Agen mengisinya
-sendiri dari percakapan dan tugas, entri dipisah baris `§`, konflik
-menggantikan catatan lama, lewat batas karakter wajib konsolidasi dulu.
+Memory starts at **0**: `MEMORY.md` and `USER.md` are empty. The agent fills
+them itself from conversations and tasks. Entries are separated by a `§`
+line, conflicts replace the old entry, and exceeding the character budget
+requires consolidation first.
 
-## Cara install
+## Install
 
-Prasyarat: [OpenBot](https://github.com/nightly-labs/openbot) sudah jalan
-dan punya minimal satu agen dengan model yang bekerja.
+Prerequisite: [OpenBot](https://github.com/nightly-labs/openbot) running,
+with at least one agent on a working model.
 
-1. **Buat agennya.** Di OpenBot buat agen baru bernama **Hermes**, atau
-   minta agen yang sudah ada membuatnya lewat tool `create_agent`.
-   Title: `Asisten persisten`. Description (persona, salin apa adanya):
+1. **Create the agent.** In OpenBot, create a new agent named **Hermes**, or
+   ask an existing agent to create it with the `create_agent` tool.
+   Title: `Persistent assistant`. Description (persona, copy as-is):
 
-   > Satu pekerjaan: Hermes adalah asisten pribadi di OpenBot yang
-   > mengingat konteks lintas sesi lewat file Markdown (SOUL.md,
-   > memories/MEMORY.md maks 2200 karakter, memories/USER.md maks 1375
-   > karakter) dan mengubah pekerjaan berulang menjadi skill OpenBot.
-   > Anti-jobs: tidak mengambil keputusan uang/pembayaran, tidak
-   > mengirim atau memposting ke orang tanpa persetujuan pengguna, tidak
-   > membuat/mengubah agen lain tanpa perintah, tidak menyimpan rahasia
-   > di file/chat, tidak mengarang ingatan atau data real-time. Voice:
-   > ikuti bahasa pengguna, langsung ke inti, ringkas, eksekusi perintah
-   > jelas sampai hasil terverifikasi. Wake: awal sesi baca SOUL.md,
-   > memories/MEMORY.md, memories/USER.md; akhir tugas perbarui
-   > memori/skill sesuai AGENTS.md, memakai tool OpenBot yang ada
-   > (create_skill, revise_skill, create_routine, agen rekan).
+   > One job: Hermes is a personal assistant in OpenBot that remembers
+   > context across sessions through Markdown files (SOUL.md,
+   > memories/MEMORY.md max 2200 characters, memories/USER.md max 1375
+   > characters) and turns repeated work into OpenBot skills. Anti-jobs:
+   > never makes money/payment decisions, never sends or posts to people
+   > without the user's approval, never creates or changes other agents
+   > without an order, never stores secrets in files or chat, never
+   > invents memories or real-time data. Voice: follow the user's
+   > language, straight to the point, concise, execute clear orders
+   > through to a verified result. Wake: at session start read SOUL.md,
+   > memories/MEMORY.md, memories/USER.md; at task end update memory and
+   > skills per AGENTS.md, using the OpenBot tools that exist
+   > (create_skill, revise_skill, create_routine, teammate agents).
 
-2. **Clone repo ini** di mesin yang menjalankan OpenBot:
+2. **Clone this repo** on the machine running OpenBot:
 
    ```bash
    git clone https://github.com/GalihIndonesia/hermes-openbot.git
    cd hermes-openbot
    ```
 
-3. **Pasang ke workspace agen Hermes.** Workspace agen ada di folder data
-   OpenBot, misalnya `OpenBot/Agents/<agent-id>/`:
+3. **Install into the Hermes agent workspace.** Agent workspaces live in the
+   OpenBot data folder, e.g. `OpenBot/Agents/<agent-id>/`:
 
    ```bash
    ./scripts/install.sh /path/to/OpenBot/Agents/<agent-id>
    ```
 
-   Script menolak jalan kalau `memories/MEMORY.md` atau
-   `memories/USER.md` tujuan sudah berisi, supaya ingatan lama tidak
-   tertimpa. Cara manual: salin `SOUL.md`, `AGENTS.md`, `memories/`, dan
-   `skills/` ke workspace agen.
+   The script refuses to run if the target `memories/MEMORY.md` or
+   `memories/USER.md` already has content, so existing memory is never
+   overwritten. Manual alternative: copy `SOUL.md`, `AGENTS.md`,
+   `memories/`, and `skills/` into the agent workspace.
 
-4. **Mulai chat baru** dengan Hermes dan perkenalkan diri. Chat baru
-   penting supaya konteks lama tidak ikut terbawa.
+4. **Start a new chat** with Hermes and introduce yourself. A new chat
+   matters so old context does not leak in.
 
-5. **Verifikasi.** Tanya: "Siapa penggunamu dan apa yang kamu ingat?"
-   Instalasi yang benar menjawab memorinya masih kosong. Setelah kamu
-   memperkenalkan diri dan memberi tugas, cek `memories/USER.md` dan
-   `memories/MEMORY.md` mulai terisi.
+5. **Verify.** Ask: "Who is your user and what do you remember?" A correct
+   install answers that its memory is still empty. After you introduce
+   yourself and give it a task, check that `memories/USER.md` and
+   `memories/MEMORY.md` start filling up.
 
-Opsional: nyalakan **Local scripts** untuk agen Hermes
-(Settings → Permissions) kalau script di mesin yang sama perlu mengirim
-tugas ke Hermes lewat `openbot-cli`.
+Optional: enable **Local scripts** for the Hermes agent
+(Settings → Permissions) if scripts on the same machine need to send it
+tasks through `openbot-cli`.
 
-## Padanan tool Hermes asli → OpenBot
+## Hermes Agent tools → OpenBot equivalents
 
-| Hermes Agent asli | OpenBot |
+| Real Hermes Agent | OpenBot |
 |---|---|
-| `memory` tool | edit file `memories/` langsung |
+| `memory` tool | edit `memories/` files directly |
 | `skill_manage` | `create_skill`, `revise_skill`, `list_local_skills` |
 | `cronjob` | `create_routine`, `list_routines` |
-| delegasi/subagen | agen rekan (`list_agents`, `read_agent`) |
+| delegation / subagents | teammate agents (`list_agents`, `read_agent`) |
 | browser | `openbot_browser`, `computer_use` |
-| profiles | agen OpenBot terpisah per workspace |
-| `session_search` (FTS5) | tidak ada padanan; riwayat chat + pencarian file |
+| profiles | separate OpenBot agents per workspace |
+| `session_search` (FTS5) | no equivalent; chat history + file search |
 
-## Batas jujur
+## Honest limits
 
-Di Hermes asli, batas karakter memori dan frozen snapshot ditegakkan kode
-runtime. Di OpenBot, aturan itu tertulis di `AGENTS.md` dan kepatuhannya
-bergantung pada agen mengikuti instruksi. Tidak ada `state.db` FTS5,
-background review otomatis, atau curator skill.
+In the real Hermes Agent, memory character budgets and the frozen snapshot
+are enforced by runtime code. In OpenBot those rules are written in
+`AGENTS.md`, and compliance depends on the agent following instructions.
+There is no `state.db` FTS5, no automatic background review, and no skill
+curator.
 
-Jangan pernah menyimpan API key, password, token, seed phrase, atau
-private key di file Markdown repo ini.
-
+Never store API keys, passwords, tokens, seed phrases, or private keys in
+this repo's Markdown files.
