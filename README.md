@@ -125,3 +125,7 @@ curator.
 
 Never store API keys, passwords, tokens, seed phrases, or private keys in
 this repo's Markdown files.
+
+## License
+
+[MIT](LICENSE)
