@@ -33,18 +33,23 @@ them itself from conversations and tasks. Entries are separated by a `§`
 line, conflicts replace the old entry, and exceeding the character budget
 requires consolidation first.
 
-## Install
+## Install (Auto)
 
-**Easiest way — let an OpenBot agent do it.** Tell any working OpenBot
-agent:
+The easy way: let an OpenBot AI agent build Hermes for you. Open any
+working agent in OpenBot and send it this one message:
 
-> Create a Hermes agent for me from
-> https://github.com/GalihIndonesia/hermes-openbot — read `AGENTREADME.md`
-> in that repo and follow it exactly.
+> Create a Hermes agent for me. Open
+> https://github.com/GalihIndonesia/hermes-openbot , read `AGENTREADME.md`
+> and the whole repo, and install it exactly as instructed there: create
+> the Hermes agent, install the template files into its workspace, keep
+> its memory empty (0), verify, and report back.
 
-The agent creates Hermes, installs the template, verifies the empty
-memory, and hands it over ready to use. Manual steps below if you prefer
-doing it yourself.
+That is all. The agent reads the repo, creates Hermes with the right
+persona, installs `SOUL.md`, `AGENTS.md`, `memories/`, and `skills/`,
+verifies the memory is empty, and hands Hermes over ready to use — the
+same way this template's own Hermes was built.
+
+## Install (Manual)
 
 Prerequisite: [OpenBot](https://github.com/nightly-labs/openbot) running,
 with at least one agent on a working model.
